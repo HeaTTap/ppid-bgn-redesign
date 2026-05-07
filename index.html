@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPID Badan Gizi Nasional — Portal Informasi Publik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --crimson: #8B1A2B;
+  --crimson-dark: #6B1420;
+  --crimson-light: #A8293D;
+  --cream: #FDF8F3;
+  --cream-dark: #F5EDE4;
+  --warm-white: #FFFBFA;
+  --gold: #C4923C;
+  --gold-light: #DFB56A;
+  --charcoal: #1A1A2E;
+  --charcoal-soft: #2D2D44;
+  --text: #2C2416;
+  --text-muted: #7A7062;
+  --border: #E8DDD2;
+  --shadow-sm: 0 1px 3px rgba(26,26,46,0.06);
+  --shadow-md: 0 4px 20px rgba(26,26,46,0.08);
+  --shadow-lg: 0 12px 40px rgba(26,26,46,0.12);
+  --shadow-xl: 0 24px 60px rgba(26,26,46,0.15);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1200px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   TENUN PATTERN (Geometric Indonesian Motif)
+   ============================================ */
+.tenun-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image:
+    /* Diamond motif */
+    repeating-conic-gradient(
+      var(--crimson) 0% 25%, transparent 0% 50%
+    ) 0 0 / 60px 60px,
+    /* Cross lines */
+    repeating-linear-gradient(
+      45deg,
+      transparent, transparent 1px,
+      var(--crimson) 1px, var(--crimson) 2px
+    ) 0 0 / 40px 40px,
+    repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 1px,
+      var(--crimson) 1px, var(--crimson) 2px
+    ) 0 0 / 40px 40px;
+  background-blend-mode: overlay;
+}
+
+/* ============================================
+   PATTERN DIVIDER
+   ============================================ */
+.pattern-divider {
+  height: 32px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.pattern-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--crimson) 0px, var(--crimson) 2px,
+      transparent 2px, transparent 8px,
+      var(--gold) 8px, var(--gold) 10px,
+      transparent 10px, transparent 16px
+    );
+  opacity: 0.15;
+}
+
+/* ============================================
+   HEADER / NAVIGATION
+   ============================================ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 32px;
+  transition: var(--transition);
+}
+header.scrolled {
+  background: rgba(253, 248, 243, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+header.scrolled .header-inner { border-bottom-color: transparent; }
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  background: var(--crimson);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.logo-text .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--crimson);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.logo-text .subtitle {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+nav { display: flex; align-items: center; gap: 8px; }
+
+nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 100px;
+  transition: var(--transition);
+  position: relative;
+}
+nav a:hover { color: var(--crimson); background: rgba(139,26,43,0.06); }
+nav a.active { color: var(--crimson); background: rgba(139,26,43,0.08); font-weight: 600; }
+
+.btn-nav-cta {
+  background: var(--crimson) !important;
+  color: white !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+}
+.btn-nav-cta:hover { background: var(--crimson-dark) !important; transform: translateY(-1px); }
+
+.menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; transition: var(--transition); }
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 32px 80px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(196,146,60,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,26,43,0.05) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.hero-bg-geometric {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-bg-geometric .geo-shape {
+  position: absolute;
+  border: 1px solid rgba(139,26,43,0.08);
+  border-radius: 50%;
+}
+.hero-bg-geometric .geo-shape:nth-child(1) {
+  width: 600px; height: 600px;
+  top: -200px; right: -150px;
+}
+.hero-bg-geometric .geo-shape:nth-child(2) {
+  width: 400px; height: 400px;
+  bottom: -100px; left: -100px;
+}
+.hero-bg-geometric .geo-shape:nth-child(3) {
+  width: 200px; height: 200px;
+  top: 30%; left: 10%;
+  border-color: rgba(196,146,60,0.12);
+}
+.hero-bg-geometric .geo-line {
+  position: absolute;
+  background: rgba(139,26,43,0.04);
+}
+.hero-bg-geometric .geo-line:nth-child(4) {
+  width: 300px; height: 1px;
+  top: 20%; right: 20%;
+  transform: rotate(45deg);
+}
+.hero-bg-geometric .geo-line:nth-child(5) {
+  width: 200px; height: 1px;
+  bottom: 30%; left: 15%;
+  transform: rotate(-30deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text { }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(139,26,43,0.08);
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero-badge span { width: 6px; height: 6px; background: var(--crimson); border-radius: 50%; display: inline-block; }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  color: var(--charcoal);
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--crimson);
+}
+.hero h1 .highlight {
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 8px;
+  background: rgba(196,146,60,0.25);
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.hero p {
+  font-size: 17px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--crimson);
+  color: white;
+  box-shadow: 0 4px 16px rgba(139,26,43,0.25);
+}
+.btn-primary:hover {
+  background: var(--crimson-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139,26,43,0.3);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  transform: translateY(-2px);
+}
+.btn-gold {
+  background: var(--gold);
+  color: white;
+  box-shadow: 0 4px 16px rgba(196,146,60,0.25);
+}
+.btn-gold:hover {
+  background: #B07D2E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196,146,60,0.3);
+}
+
+/* Hero Stats Cards */
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  opacity: 0;
+  transition: var(--transition);
+}
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(139,26,43,0.15);
+}
+
+.stat-card .number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--crimson);
+  line-height: 1;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.stat-card .number .plus { font-size: 20px; color: var(--gold); }
+.stat-card .label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-card .icon-deco {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-size: 20px;
+  opacity: 0.1;
+  color: var(--crimson);
+}
+
+.stat-card.full-width {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+.stat-card.full-width .stat-group { display: flex; gap: 40px; }
+
+/* ============================================
+   SECTIONS COMMON
+   ============================================ */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 32px;
+}
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 12px;
+}
+.section-label span { width: 20px; height: 1.5px; background: var(--crimson); display: inline-block; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--charcoal);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+/* ============================================
+   LAYANAN INFORMASI (Info Categories)
+   ============================================ */
+#layanan {
+  background: var(--warm-white);
+}
+#layanan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 100px,
+      rgba(139,26,43,0.02) 100px, rgba(139,26,43,0.02) 101px
+    );
+  pointer-events: none;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.info-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.info-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,26,43,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(139,26,43,0.12);
+}
+
+.info-card .card-icon {
+  width: 48px; height: 48px;
+  background: rgba(139,26,43,0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+.info-card:hover .card-icon { background: var(--crimson); }
+.info-card:hover .card-icon svg { filter: brightness(0) invert(1); }
+
+.info-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.info-card .count-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(196,146,60,0.1);
+  padding: 2px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+.info-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.info-card .card-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--crimson);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.info-card .card-link:hover { gap: 10px; }
+
+/* ============================================
+   LAYANAN PPID (Services)
+   ============================================ */
+/* ============================================
+   DETAIL LIST (Category Detail Pages)
+   ============================================ */
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 28px 32px;
+  background: var(--warm-white);
+  transition: var(--transition);
+}
+.detail-item:hover {
+  background: var(--cream);
+}
+.detail-item:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold);
+  line-height: 1;
+  padding-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+.detail-content h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.detail-content p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.detail-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--crimson);
+  background: rgba(139,26,43,0.06);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.detail-footer {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.detail-footer p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.detail-footer p strong {
+  color: var(--charcoal);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  transition: var(--transition);
+  position: relative;
+}
+.service-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(196,146,60,0.2);
+}
+
+.service-card .icon-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 18px;
+  border: 1.5px solid var(--border);
+  transition: var(--transition);
+}
+.service-card:nth-child(1) .icon-circle { background: rgba(139,26,43,0.06); border-color: rgba(139,26,43,0.15); }
+.service-card:nth-child(2) .icon-circle { background: rgba(196,146,60,0.06); border-color: rgba(196,146,60,0.15); }
+.service-card:nth-child(3) .icon-circle { background: rgba(26,26,46,0.06); border-color: rgba(26,26,46,0.15); }
+.service-card:hover .icon-circle { transform: scale(1.05); }
+
+.service-card h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.service-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.service-card .service-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--crimson);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.service-card .service-link:hover { gap: 8px; color: var(--crimson-dark); }
+
+/* ============================================
+   STATISTIK SECTION
+   ============================================ */
+#statistik {
+  background: var(--charcoal);
+  color: white;
+  overflow: hidden;
+}
+#statistik::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 50%, rgba(139,26,43,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 50%, rgba(196,146,60,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#statistik .section-label { color: var(--gold-light); }
+#statistik .section-label span { background: var(--gold-light); }
+#statistik .section-title { color: white; }
+#statistik .section-desc { color: rgba(255,255,255,0.6); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.stats-item {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
+  transition: var(--transition);
+}
+.stats-item:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-4px);
+}
+
+.stats-item .stat-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 56px);
+  color: white;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stats-item .stat-number .stat-plus { color: var(--gold); }
+.stats-item .stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+}
+.stats-item .stat-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+#kontak {
+  background: var(--warm-white);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.contact-item:hover {
+  border-color: rgba(139,26,43,0.12);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-item .contact-icon {
+  width: 40px; height: 40px;
+  background: rgba(139,26,43,0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--crimson);
+}
+.contact-item .contact-detail h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+.contact-item .contact-detail p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.contact-form {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+}
+.contact-form h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--warm-white);
+  transition: var(--transition);
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(139,26,43,0.08);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.7);
+  padding: 60px 32px 32px;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand .logo-text .title { color: white; }
+.footer-brand .logo-text .subtitle { color: rgba(255,255,255,0.4); }
+.footer-brand p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+  max-width: 300px;
+}
+
+.footer-col h5 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: var(--transition);
+}
+.footer-col a:hover { color: white; padding-left: 4px; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 40px; }
+  .hero { min-height: auto; padding-top: 120px; }
+  .hero p { max-width: 100%; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  header { padding: 0 16px; }
+  .header-inner { padding: 12px 0; }
+  nav { display: none; }
+  nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 16px; right: 16px; background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; box-shadow: var(--shadow-lg); }
+  .menu-toggle { display: flex; }
+  .section { padding: 60px 16px; }
+  .hero { padding: 100px 16px 60px; }
+  .hero-stats { gap: 12px; }
+  .stat-card { padding: 20px 16px; }
+  .stat-card .number { font-size: 28px; }
+  .stat-card.full-width .stat-group { gap: 20px; flex-wrap: wrap; }
+  .info-grid { grid-template-columns: 1fr; }
+  .detail-item { grid-template-columns: 1fr; gap: 8px; padding: 20px 20px; }
+  .detail-number { font-size: 12px; }
+  .detail-footer { flex-direction: column; gap: 16px; text-align: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .stats-item { padding: 24px 16px; }
+  .contact-form { padding: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-card.full-width { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Tenun Pattern Overlay -->
+<div class="tenun-pattern"></div>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <img src="images/logo-bgn.svg" alt="Badan Gizi Nasional" class="logo-img">
+      <div class="logo-text">
+        <span class="title">Badan Gizi Nasional</span>
+        <span class="subtitle">PPID — Portal Informasi Publik</span>
+      </div>
+    </a>
+    <nav id="nav">
+      <a href="#layanan" class="active">Layanan</a>
+      <a href="#statistik">Statistik</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#" class="btn-nav-cta">Ajukan Permohonan</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="beranda">
+  <div class="hero-bg-geometric">
+    <div class="geo-shape"></div>
+    <div class="geo-shape"></div>
+    <div class="geo-shape"></div>
+    <div class="geo-line"></div>
+    <div class="geo-line"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span></span>
+        Lembaga Pemerintah
+      </div>
+      <h1>
+        Transparansi<br>
+        <em>untuk Gizi</em><br>
+        <span class="highlight">Bangsa</span>
+      </h1>
+      <p>
+        PPID Badan Gizi Nasional menyediakan akses informasi publik yang terbuka,
+        akuntabel, dan mudah diakses — mewujudkan tata kelola pemerintahan yang
+        transparan di bidang gizi nasional.
+      </p>
+      <div class="hero-actions">
+        <a href="#layanan" class="btn btn-primary">
+          Jelajahi Layanan
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#kontak" class="btn btn-secondary">Hubungi Kami</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card reveal visible">
+        <div class="icon-deco">👥</div>
+        <div class="number"><span class="counter" data-target="669">0</span><span class="plus">+</span></div>
+        <div class="label">Pemohon Informasi</div>
+      </div>
+      <div class="stat-card reveal visible reveal-delay-1">
+        <div class="icon-deco">📋</div>
+        <div class="number"><span class="counter" data-target="62">0</span></div>
+        <div class="label">Permohonan Masuk</div>
+      </div>
+      <div class="stat-card reveal visible reveal-delay-2">
+        <div class="icon-deco">⚖️</div>
+        <div class="number"><span class="counter" data-target="6">0</span></div>
+        <div class="label">Keberatan Diajukan</div>
+      </div>
+      <div class="stat-card reveal visible reveal-delay-3">
+        <div class="icon-deco">📊</div>
+        <div class="number"><span class="counter" data-target="0">0</span></div>
+        <div class="label">Survei Kepuasan</div>
+      </div>
+      <div class="stat-card full-width reveal visible reveal-delay-4">
+        <div class="stat-group">
+          <div><strong style="color:var(--charcoal);font-size:18px;">20</strong> <span class="label">Informasi Berkala</span></div>
+          <div><strong style="color:var(--charcoal);font-size:18px;">1</strong> <span class="label">Informasi Serta Merta</span></div>
+          <div><strong style="color:var(--charcoal);font-size:18px;">12</strong> <span class="label">Informasi Setiap Saat</span></div>
+        </div>
+        <span style="font-size:12px;color:var(--text-muted);">Total tersedia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     LAYANAN INFORMASI
+     ============================================ -->
+<section class="section" id="layanan">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Kategori Informasi</div>
+      <h2 class="section-title">Layanan Informasi<br>yang Tersedia</h2>
+      <p class="section-desc">
+        PPID Badan Gizi Nasional menyediakan tiga kategori informasi publik
+        untuk memenuhi kebutuhan masyarakat akan data dan informasi gizi nasional.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card reveal reveal-delay-1">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Informasi Berkala</h3>
+        <span class="count-badge">20 item tersedia</span>
+        <p>Informasi yang wajib disediakan dan diumumkan secara berkala oleh Badan Gizi Nasional kepada publik.</p>
+        <a href="#detail-berkala" class="card-link">
+          Selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="info-card reveal reveal-delay-2">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson);"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Informasi Serta Merta</h3>
+        <span class="count-badge">1 item tersedia</span>
+        <p>Informasi yang dapat mengancam hajat hidup orang banyak dan harus diumumkan tanpa penundaan.</p>
+        <a href="#detail-serta-merta" class="card-link">
+          Selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="info-card reveal reveal-delay-3">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson);"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <h3>Informasi Setiap Saat</h3>
+        <span class="count-badge">12 item tersedia</span>
+        <p>Informasi yang wajib tersedia setiap saat dan dapat diakses oleh publik melalui mekanisme permohonan.</p>
+        <a href="#detail-setiap-saat" class="card-link">
+          Selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     DETAIL INFORMASI BERKALA
+     ============================================ -->
+<section class="section" id="detail-berkala" style="background:var(--warm-white);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Informasi Berkala</div>
+      <h2 class="section-title">Informasi yang Wajib<br>Diumumkan Secara Berkala</h2>
+      <p class="section-desc">
+        Berikut adalah daftar informasi publik yang wajib disediakan dan diumumkan oleh
+        Badan Gizi Nasional secara berkala kepada publik.
+      </p>
+    </div>
+
+    <div class="detail-list reveal">
+      <div class="detail-item">
+        <div class="detail-number">01</div>
+        <div class="detail-content">
+          <h4>Profil dan Struktur Organisasi</h4>
+          <p>Informasi mengenai visi, misi, tugas, fungsi, dan struktur organisasi Badan Gizi Nasional.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">02</div>
+        <div class="detail-content">
+          <h4>Rencana Strategis dan Program Kerja</h4>
+          <p>Dokumen perencanaan strategis, rencana kerja tahunan, dan program prioritas nasional bidang gizi.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">03</div>
+        <div class="detail-content">
+          <h4>Laporan Kinerja Tahunan</h4>
+          <p>Laporan akuntabilitas kinerja instansi pemerintah (LAKIP) dan capaian program gizi nasional.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">04</div>
+        <div class="detail-content">
+          <h4>Laporan Keuangan dan Anggaran</h4>
+          <p>Informasi pengelolaan anggaran, laporan keuangan, dan laporan realisasi anggaran tahunan.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">05</div>
+        <div class="detail-content">
+          <h4>Peraturan dan Kebijakan</h4>
+          <p>Kumpulan peraturan, keputusan, dan kebijakan yang dikeluarkan oleh Badan Gizi Nasional.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">06</div>
+        <div class="detail-content">
+          <h4>Data dan Statistik Gizi</h4>
+          <p>Data terkait status gizi masyarakat, capaian program, dan indikator gizi nasional.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-footer reveal">
+      <p>Total <strong>20 item Informasi Berkala</strong> tersedia. Hubungi PPID untuk akses lengkap.</p>
+      <a href="#kontak" class="btn btn-primary">
+        Hubungi PPID
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     DETAIL INFORMASI SERTA MERTA
+     ============================================ -->
+<section class="section" id="detail-serta-merta">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Informasi Serta Merta</div>
+      <h2 class="section-title">Informasi yang Diumumkan<br>Tanpa Penundaan</h2>
+      <p class="section-desc">
+        Informasi yang dapat mengancam hajat hidup orang banyak dan harus segera
+        diketahui publik untuk mencegah dampak yang lebih luas.
+      </p>
+    </div>
+
+    <div class="detail-list reveal">
+      <div class="detail-item">
+        <div class="detail-number">01</div>
+        <div class="detail-content">
+          <h4>Peringatan Dini Krisis Gizi</h4>
+          <p>Informasi mengenai potensi atau situasi darurat gizi yang memerlukan tindakan segera, termasuk lokasi, tingkat keparahan, dan populasi yang terdampak.</p>
+          <span class="detail-tag">Diperbarui: 5 Mei 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-footer reveal">
+      <p>Saat ini terdapat <strong>1 item Informasi Serta Merta</strong> yang tersedia untuk publik.</p>
+      <a href="#kontak" class="btn btn-secondary">
+        Laporkan Informasi
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     DETAIL INFORMASI SETIAP SAAT
+     ============================================ -->
+<section class="section" id="detail-setiap-saat" style="background:var(--warm-white);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Informasi Setiap Saat</div>
+      <h2 class="section-title">Informasi yang Tersedia<br>Setiap Saat</h2>
+      <p class="section-desc">
+        Informasi publik yang wajib tersedia dan dapat diakses oleh masyarakat
+        melalui mekanisme permohonan informasi.
+      </p>
+    </div>
+
+    <div class="detail-list reveal">
+      <div class="detail-item">
+        <div class="detail-number">01</div>
+        <div class="detail-content">
+          <h4>Profil Pejabat dan Struktur Kepegawaian</h4>
+          <p>Informasi mengenai pejabat struktural dan fungsional beserta profil singkat dan bidang tugas masing-masing.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">02</div>
+        <div class="detail-content">
+          <h4>Standar Pelayanan Publik</h4>
+          <p>Maklumat pelayanan, standar operasional prosedur (SOP), dan jam layanan informasi publik.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">03</div>
+        <div class="detail-content">
+          <h4>Daftar Aset dan Barang Milik Negara</h4>
+          <p>Informasi pengelolaan aset, inventaris barang, dan pengadaan barang/jasa pemerintah.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">04</div>
+        <div class="detail-content">
+          <h4>Hasil Penelitian dan Kajian Gizi</h4>
+          <p>Publikasi hasil penelitian, kajian, dan evaluasi program gizi yang dilakukan oleh Badan Gizi Nasional.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">05</div>
+        <div class="detail-content">
+          <h4>Informasi Pengadaan dan Tender</h4>
+          <p>Pengumuman lelang, hasil tender, dan kontrak pengadaan barang dan jasa.</p>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-number">06</div>
+        <div class="detail-content">
+          <h4>Regulasi Internal dan JDIH</h4>
+          <p>Dokumentasi peraturan internal, Jaringan Dokumentasi dan Informasi Hukum (JDIH), dan produk hukum lainnya.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-footer reveal">
+      <p>Total <strong>12 item Informasi Setiap Saat</strong> tersedia. Ajukan permohonan untuk mengakses.</p>
+      <a href="#kontak" class="btn btn-primary">
+        Ajukan Permohonan
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     LAYANAN PPID
+     ============================================ -->
+<section class="section" id="layanan-ppid" style="background:var(--warm-white);">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Layanan PPID</div>
+      <h2 class="section-title">Bagaimana Kami<br>Melayani Anda</h2>
+      <p class="section-desc">
+        Mekanisme layanan informasi publik yang transparan, cepat, dan akuntabel.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="icon-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h4>Permohonan Informasi</h4>
+        <p>Ajukan permohonan informasi publik secara online. Tim PPID akan merespon dalam waktu 10 hari kerja sesuai UU KIP.</p>
+        <a href="#" class="service-link">Ajukan Sekarang →</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="icon-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Pengajuan Keberatan</h4>
+        <p>Jika permohonan Anda belum mendapatkan tanggapan yang memadai, ajukan keberatan kepada atasan PPID.</p>
+        <a href="#" class="service-link">Ajukan Keberatan →</a>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="icon-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Sengketa Informasi</h4>
+        <p>Apabila keberatan tidak kunjung mendapat keputusan, selesaikan melalui mekanisme mediasi atau ajudikasi.</p>
+        <a href="#" class="service-link">Pelajari Proses →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     STATISTIK
+     ============================================ -->
+<section class="section" id="statistik">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Statistik PPID</div>
+      <h2 class="section-title">Transparansi dalam<br>Angka</h2>
+      <p class="section-desc">
+        Data real-time aktivitas layanan informasi publik di Badan Gizi Nasional.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stats-item reveal reveal-delay-1">
+        <div class="stat-icon">👥</div>
+        <div class="stat-number"><span class="counter" data-target="669">0</span><span class="stat-plus">+</span></div>
+        <div class="stat-label">Pemohon Informasi</div>
+      </div>
+      <div class="stats-item reveal reveal-delay-2">
+        <div class="stat-icon">📨</div>
+        <div class="stat-number"><span class="counter" data-target="62">0</span></div>
+        <div class="stat-label">Permohonan Masuk</div>
+      </div>
+      <div class="stats-item reveal reveal-delay-3">
+        <div class="stat-icon">⚖️</div>
+        <div class="stat-number"><span class="counter" data-target="6">0</span></div>
+        <div class="stat-label">Keberatan Masuk</div>
+      </div>
+      <div class="stats-item reveal reveal-delay-4">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number"><span class="counter" data-target="0">0</span><span class="stat-plus">%</span></div>
+        <div class="stat-label">Survei Kepuasan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-divider"></div>
+
+<!-- ============================================
+     KONTAK
+     ============================================ -->
+<section class="section" id="kontak">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><span></span> Hubungi Kami</div>
+      <h2 class="section-title">Sampaikan<br>Kebutuhan Anda</h2>
+      <p class="section-desc">
+        Tim PPID Badan Gizi Nasional siap membantu Anda dalam mengakses
+        informasi publik yang dibutuhkan.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail">
+            <h5>Alamat Kantor</h5>
+            <p>Jalan Kebon Sirih Nomor 1<br>Jakarta Pusat, Indonesia</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-detail">
+            <h5>Telepon</h5>
+            <p>0811 1000 8008</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div class="contact-detail">
+            <h5>Email</h5>
+            <p>halo@bgn.go.id</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-detail">
+            <h5>Jam Operasional</h5>
+            <p>Senin — Jumat, 08.00 — 16.00 WIB</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <h3>Ajukan Permohonan Informasi</h3>
+        <form id="infoForm" onsubmit="event.preventDefault(); alert('Permohonan Anda telah diterima. Tim PPID akan merespon dalam 10 hari kerja.');">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="contoh@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Jenis Informasi</label>
+            <select required>
+              <option value="">Pilih jenis informasi...</option>
+              <option>Informasi Berkala</option>
+              <option>Informasi Serta Merta</option>
+              <option>Informasi Setiap Saat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Detail Permohonan</label>
+            <textarea placeholder="Jelaskan informasi yang Anda butuhkan..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Kirim Permohonan
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="title" style="font-size:18px;">Badan Gizi Nasional</span>
+          <span class="subtitle">PPID — Portal Informasi Publik</span>
+        </div>
+        <p>Mewujudkan tata kelola pemerintahan yang transparan, akuntabel, dan partisipatif di bidang gizi nasional melalui keterbukaan informasi publik.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Layanan</h5>
+        <a href="#">Permohonan Informasi</a>
+        <a href="#">Pengajuan Keberatan</a>
+        <a href="#">Sengketa Informasi</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Informasi</h5>
+        <a href="#">Profil PPID</a>
+        <a href="#">Regulasi</a>
+        <a href="#">Laporan Tahunan</a>
+        <a href="#">Galeri</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <a href="#">halo@bgn.go.id</a>
+        <a href="#">0811 1000 8008</a>
+        <a href="#">Jakarta Pusat</a>
+        <a href="#">Peta Situs</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Badan Gizi Nasional RI. Hak Cipta Dilindungi.</span>
+      <span>Dikelola oleh PPID Badan Gizi Nasional</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+// ==========================================
+// MOBILE MENU TOGGLE
+// ==========================================
+document.getElementById('menuToggle').addEventListener('click', function() {
+  document.getElementById('nav').classList.toggle('open');
+});
+
+// ==========================================
+// HEADER SCROLL EFFECT
+// ==========================================
+const header = document.getElementById('header');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const currentScroll = window.scrollY;
+  if (currentScroll > 60) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+  lastScroll = currentScroll;
+});
+
+// ==========================================
+// COUNTER ANIMATION
+// ==========================================
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const duration = 2000;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+    const current = Math.round(eased * target);
+    el.textContent = current;
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      el.textContent = target;
+    }
+  }
+  requestAnimationFrame(update);
+}
+
+// ==========================================
+// INTERSECTION OBSERVER (Scroll Reveal + Counters)
+// ==========================================
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Handle reveal animations
+      if (entry.target.classList.contains('reveal')) {
+        entry.target.classList.add('visible');
+      }
+      // Handle counter animations
+      if (entry.target.classList.contains('counter')) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+      // Don't unobserve reveal elements so they only animate once
+      if (!entry.target.classList.contains('counter') && entry.target.classList.contains('reveal')) {
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+}, observerOptions);
+
+// Observe all reveal elements
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Observe all counter elements
+document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+
+// Also trigger counters in hero that are already visible
+document.querySelectorAll('.hero .counter').forEach(el => {
+  animateCounter(el);
+});
+
+// ==========================================
+// SMOOTH SCROLL FOR ANCHOR LINKS
+// ==========================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Close mobile menu if open
+    document.getElementById('nav').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
